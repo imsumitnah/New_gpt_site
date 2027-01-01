@@ -1,52 +1,69 @@
 
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <meta name="description" content="Modern minimalist responsive navigation bar">
+    <meta name="theme-color" content="#ffffff">
 
-    <title>Modern Navbar</title>
+    <meta name="description"
+        content="Nexus - Create extraordinary digital experiences with simplicity and creativity.">
+
+    <title>Nexus — Build Something Extraordinary</title>
 
     <!-- Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
-    <!-- CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <!-- Stylesheet -->
     <link rel="stylesheet" href="css/style.css">
+
 </head>
 
 <body>
 
-    <!-- Navigation -->
+    <!-- ==============================
+         NAVBAR
+    =============================== -->
+
     <header class="navbar" id="navbar">
 
         <div class="nav-container">
 
-            <!-- Logo -->
             <a href="#home" class="logo">
+
                 <span class="logo-icon">N</span>
-                <span class="logo-text">Nexus<span>.</span></span>
+
+                <span class="logo-text">
+                    Nexus<span>.</span>
+                </span>
+
             </a>
 
-            <!-- Desktop Navigation -->
-            <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
+
+            <nav class="nav-menu" id="navMenu">
 
                 <a href="#home" class="nav-link active">Home</a>
 
                 <a href="#about" class="nav-link">About</a>
 
-                <!-- Dropdown -->
+
                 <div class="nav-dropdown">
 
                     <button class="nav-link dropdown-trigger"
                         aria-expanded="false"
                         aria-haspopup="true">
+
                         Explore
                         <span class="arrow">⌄</span>
+
                     </button>
+
 
                     <div class="dropdown-menu">
 
@@ -58,31 +75,40 @@
 
                 </div>
 
+
                 <a href="#pricing" class="nav-link">Pricing</a>
 
                 <a href="#contact" class="nav-link">Contact</a>
 
             </nav>
 
-            <!-- Right Actions -->
+
             <div class="nav-actions">
 
                 <button class="theme-toggle"
                     id="themeToggle"
                     aria-label="Toggle dark mode">
+
                     ☾
+
                 </button>
 
-                <a href="#login" class="login-btn">Log in</a>
+
+                <a href="#login" class="login-btn">
+                    Log in
+                </a>
+
 
                 <a href="#signup" class="signup-btn">
+
                     Get Started
                     <span>↗</span>
+
                 </a>
 
             </div>
 
-            <!-- Mobile Menu Button -->
+
             <button class="menu-toggle"
                 id="menuToggle"
                 aria-label="Open navigation menu"
@@ -99,92 +125,449 @@
     </header>
 
 
-    <!-- Demo Content -->
+    <!-- ==============================
+         HERO SECTION
+    =============================== -->
+
     <main>
 
         <section class="hero" id="home">
 
-            <div class="hero-content">
 
-                <span class="hero-tag">
-                    ✦ DESIGN YOUR DIGITAL EXPERIENCE
-                </span>
+            <!-- Background Decorations -->
 
-                <h1>
-                    Simplicity is the
-                    <span>ultimate sophistication.</span>
-                </h1>
+            <div class="hero-background">
 
-                <p>
-                    A modern digital experience built around simplicity,
-                    creativity and meaningful interactions.
-                </p>
+                <div class="gradient-orb orb-one"></div>
 
-                <div class="hero-buttons">
+                <div class="gradient-orb orb-two"></div>
 
-                    <a href="#features" class="primary-btn">
-                        Explore More ↗
+                <div class="hero-grid"></div>
+
+            </div>
+
+
+            <div class="hero-container">
+
+
+                <!-- Left Content -->
+
+                <div class="hero-content">
+
+
+                    <!-- Announcement -->
+
+                    <a href="#features" class="announcement">
+
+                        <span class="announcement-dot"></span>
+
+                        <span>Introducing a new digital experience</span>
+
+                        <span class="announcement-arrow">↗</span>
+
                     </a>
 
-                    <a href="#about" class="secondary-btn">
-                        Learn More
-                    </a>
+
+                    <!-- Heading -->
+
+                    <h1 class="hero-title">
+
+                        Build Something
+
+                        <span class="gradient-text">
+                            Extraordinary.
+                        </span>
+
+                    </h1>
+
+
+                    <!-- Description -->
+
+                    <p class="hero-description">
+
+                        Turn your ideas into meaningful digital experiences.
+                        Create, innovate and grow with a platform designed
+                        to make simplicity powerful.
+
+                    </p>
+
+
+                    <!-- Buttons -->
+
+                    <div class="hero-buttons">
+
+                        <a href="#signup" class="hero-primary-btn">
+
+                            Get Started
+
+                            <span>↗</span>
+
+                        </a>
+
+
+                        <a href="#features" class="hero-secondary-btn">
+
+                            <span class="play-icon">▶</span>
+
+                            Explore Features
+
+                        </a>
+
+                    </div>
+
+
+                    <!-- Social Proof -->
+
+                    <div class="hero-social-proof">
+
+                        <div class="avatar-group">
+
+                            <div class="avatar avatar-one">A</div>
+
+                            <div class="avatar avatar-two">M</div>
+
+                            <div class="avatar avatar-three">J</div>
+
+                            <div class="avatar avatar-four">S</div>
+
+                        </div>
+
+
+                        <div class="social-text">
+
+                            <div class="stars">
+                                ★★★★★
+                            </div>
+
+                            <span>
+                                Built for modern creators
+                            </span>
+
+                        </div>
+
+                    </div>
+
 
                 </div>
 
+
+                <!-- Right Visual -->
+
+                <div class="hero-visual">
+
+
+                    <!-- Decorative Circle -->
+
+                    <div class="visual-glow"></div>
+
+
+                    <!-- Main Dashboard Card -->
+
+                    <div class="dashboard-card">
+
+
+                        <div class="dashboard-header">
+
+                            <div class="dashboard-brand">
+
+                                <div class="mini-logo">N</div>
+
+                                <span>Nexus Studio</span>
+
+                            </div>
+
+
+                            <button class="dashboard-menu"
+                                aria-label="Dashboard options">
+
+                                •••
+
+                            </button>
+
+                        </div>
+
+
+                        <div class="dashboard-welcome">
+
+                            <span>YOUR WORKSPACE</span>
+
+                            <h3>Welcome back 👋</h3>
+
+                            <p>Here's what's happening today.</p>
+
+                        </div>
+
+
+                        <!-- Stats -->
+
+                        <div class="stats-grid">
+
+
+                            <div class="stat-card">
+
+                                <span>Total Growth</span>
+
+                                <h2>+24.8%</h2>
+
+                                <small>↗ 12.5% this month</small>
+
+                            </div>
+
+
+                            <div class="stat-card">
+
+                                <span>Active Projects</span>
+
+                                <h2>128</h2>
+
+                                <small>↗ 8 new projects</small>
+
+                            </div>
+
+
+                        </div>
+
+
+                        <!-- Chart -->
+
+                        <div class="chart-card">
+
+                            <div class="chart-heading">
+
+                                <div>
+
+                                    <span>PERFORMANCE</span>
+
+                                    <h3>Growth Overview</h3>
+
+                                </div>
+
+                                <span class="chart-period">
+                                    This week
+                                </span>
+
+                            </div>
+
+
+                            <div class="chart">
+
+                                <div class="chart-bars">
+
+                                    <div class="bar" style="--height:35%"></div>
+
+                                    <div class="bar" style="--height:52%"></div>
+
+                                    <div class="bar" style="--height:43%"></div>
+
+                                    <div class="bar" style="--height:72%"></div>
+
+                                    <div class="bar" style="--height:60%"></div>
+
+                                    <div class="bar" style="--height:85%"></div>
+
+                                    <div class="bar active-bar" style="--height:100%"></div>
+
+                                </div>
+
+                            </div>
+
+
+                            <div class="chart-labels">
+
+                                <span>Mon</span>
+                                <span>Tue</span>
+                                <span>Wed</span>
+                                <span>Thu</span>
+                                <span>Fri</span>
+                                <span>Sat</span>
+                                <span>Sun</span>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- Dashboard Footer -->
+
+                        <div class="dashboard-footer">
+
+                            <div class="status-indicator"></div>
+
+                            <span>Everything is running smoothly</span>
+
+                            <span class="footer-arrow">↗</span>
+
+                        </div>
+
+
+                    </div>
+
+
+                    <!-- Floating Notification -->
+
+                    <div class="floating-card notification-card">
+
+                        <div class="notification-icon">✦</div>
+
+                        <div>
+
+                            <strong>Great progress!</strong>
+
+                            <span>Your growth is increasing.</span>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Floating Badge -->
+
+                    <div class="floating-card growth-card">
+
+                        <span>Growth</span>
+
+                        <strong>+24.8%</strong>
+
+                        <span class="growth-arrow">↗</span>
+
+                    </div>
+
+
+                </div>
+
+
             </div>
+
+
+            <!-- Bottom Indicator -->
 
             <div class="hero-bottom">
+
                 <span>SCROLL TO EXPLORE</span>
-                <span class="scroll-line"></span>
+
+                <div class="scroll-line"></div>
+
             </div>
 
+
         </section>
+
+
+        <!-- ==============================
+             ABOUT SECTION
+        =============================== -->
 
         <section class="content-section" id="about">
+
             <span>01 — ABOUT</span>
+
             <h2>Designed for simplicity.</h2>
-            <p>A clean and intuitive experience.</p>
+
+            <p>
+                A better digital experience begins with thoughtful design.
+            </p>
+
         </section>
+
+
+        <!-- ==============================
+             FEATURES SECTION
+        =============================== -->
 
         <section class="content-section" id="features">
+
             <span>02 — FEATURES</span>
+
             <h2>Everything in one place.</h2>
-            <p>Explore a better digital experience.</p>
+
+            <p>
+                Powerful tools and intuitive experiences.
+            </p>
+
         </section>
+
+
+        <!-- ==============================
+             SERVICES SECTION
+        =============================== -->
 
         <section class="content-section" id="services">
+
             <span>03 — SERVICES</span>
+
             <h2>Built around your needs.</h2>
+
         </section>
+
+
+        <!-- ==============================
+             PROJECTS SECTION
+        =============================== -->
 
         <section class="content-section" id="projects">
+
             <span>04 — PROJECTS</span>
+
             <h2>Ideas into experiences.</h2>
+
         </section>
+
+
+        <!-- ==============================
+             PRICING SECTION
+        =============================== -->
 
         <section class="content-section" id="pricing">
+
             <span>05 — PRICING</span>
+
             <h2>Simple and transparent.</h2>
+
         </section>
+
+
+        <!-- ==============================
+             CONTACT SECTION
+        =============================== -->
 
         <section class="content-section" id="contact">
+
             <span>06 — CONTACT</span>
+
             <h2>Let's create something.</h2>
+
         </section>
+
+
+        <!-- ==============================
+             LOGIN SECTION
+        =============================== -->
 
         <section class="content-section" id="login">
+
             <h2>Login section</h2>
+
         </section>
 
+
+        <!-- ==============================
+             SIGNUP SECTION
+        =============================== -->
+
         <section class="content-section" id="signup">
-            <h2>Get started section</h2>
+
+            <h2>Get started today.</h2>
+
         </section>
+
 
     </main>
 
 
+    <!-- JavaScript -->
+
     <script src="js/script.js"></script>
 
 </body>
+
 </html>
