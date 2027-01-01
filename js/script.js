@@ -1,7 +1,7 @@
 
-// ======================================
-// 1. SELECT ELEMENTS
-// ======================================
+/* ======================================
+   01. SELECT ELEMENTS
+====================================== */
 
 const navbar = document.getElementById("navbar");
 
@@ -11,20 +11,16 @@ const navMenu = document.getElementById("navMenu");
 
 const themeToggle = document.getElementById("themeToggle");
 
-const navLinks = document.querySelectorAll(
-    ".nav-menu a.nav-link"
-);
-
 const dropdown = document.querySelector(".nav-dropdown");
 
-const dropdownTrigger = document.querySelector(
-    ".dropdown-trigger"
-);
+const dropdownTrigger = document.querySelector(".dropdown-trigger");
+
+const navLinks = document.querySelectorAll(".nav-menu a.nav-link");
 
 
-// ======================================
-// 2. MOBILE MENU
-// ======================================
+/* ======================================
+   02. MOBILE NAVIGATION
+====================================== */
 
 menuToggle.addEventListener("click", () => {
 
@@ -32,7 +28,7 @@ menuToggle.addEventListener("click", () => {
 
     menuToggle.classList.toggle("active", isOpen);
 
-    menuToggle.setAttribute("aria-expanded", isOpen);
+    menuToggle.setAttribute("aria-expanded", String(isOpen));
 
     menuToggle.setAttribute(
         "aria-label",
@@ -42,9 +38,9 @@ menuToggle.addEventListener("click", () => {
 });
 
 
-// ======================================
-// 3. CLOSE MOBILE MENU
-// ======================================
+/* ======================================
+   03. CLOSE MOBILE MENU
+====================================== */
 
 function closeMenu() {
 
@@ -54,10 +50,7 @@ function closeMenu() {
 
     menuToggle.setAttribute("aria-expanded", "false");
 
-    menuToggle.setAttribute(
-        "aria-label",
-        "Open navigation menu"
-    );
+    menuToggle.setAttribute("aria-label", "Open navigation menu");
 
     dropdown.classList.remove("open");
 
@@ -65,38 +58,28 @@ function closeMenu() {
 
 }
 
-
-// Close menu after clicking navigation links
-
 document.querySelectorAll(".nav-menu a").forEach(link => {
 
-    link.addEventListener("click", () => {
-
-        closeMenu();
-
-    });
+    link.addEventListener("click", closeMenu);
 
 });
 
 
-// ======================================
-// 4. DROPDOWN MENU
-// ======================================
+/* ======================================
+   04. DROPDOWN MENU
+====================================== */
 
-dropdownTrigger.addEventListener("click", (event) => {
+dropdownTrigger.addEventListener("click", event => {
 
     event.stopPropagation();
 
     const isOpen = dropdown.classList.toggle("open");
 
-    dropdownTrigger.setAttribute("aria-expanded", isOpen);
+    dropdownTrigger.setAttribute("aria-expanded", String(isOpen));
 
 });
 
-
-// Close dropdown when clicking outside
-
-document.addEventListener("click", (event) => {
+document.addEventListener("click", event => {
 
     if (!dropdown.contains(event.target)) {
 
@@ -109,58 +92,50 @@ document.addEventListener("click", (event) => {
 });
 
 
-// ======================================
-// 5. STICKY NAVBAR
-// ======================================
+/* ======================================
+   05. STICKY NAVBAR
+====================================== */
 
-window.addEventListener("scroll", () => {
+function updateNavbar() {
 
-    if (window.scrollY > 30) {
+    navbar.classList.toggle(
+        "scrolled",
+        window.scrollY > 30
+    );
 
-        navbar.classList.add("scrolled");
+}
 
-    } else {
+window.addEventListener("scroll", updateNavbar, {
+    passive: true
+});
 
-        navbar.classList.remove("scrolled");
-
-    }
-
-}, { passive: true });
+updateNavbar();
 
 
-// ======================================
-// 6. ACTIVE NAVIGATION LINK
-// ======================================
+/* ======================================
+   06. ACTIVE NAVIGATION
+====================================== */
 
-const sections = document.querySelectorAll(
-    "main section[id]"
-);
+const sections = document.querySelectorAll("main section[id]");
 
 const observer = new IntersectionObserver(
 
-    (entries) => {
+    entries => {
 
         entries.forEach(entry => {
 
-            if (entry.isIntersecting) {
+            if (!entry.isIntersecting) return;
 
-                const currentId = entry.target.id;
+            const currentId = entry.target.id;
 
-                navLinks.forEach(link => {
+            navLinks.forEach(link => {
 
-                    link.classList.remove("active");
+                const isActive =
+                    link.getAttribute("href") === `#${currentId}`;
 
-                    if (
-                        link.getAttribute("href") === `#${currentId}`
-                    ) {
+                link.classList.toggle("active", isActive);
 
-                        link.classList.add("active");
-
-                    }
-
-                });
-
-            }
+            });
 
         });
 
@@ -172,7 +147,6 @@ const observer = new IntersectionObserver(
 
 );
 
-
 sections.forEach(section => {
 
     observer.observe(section);
@@ -180,39 +154,45 @@ sections.forEach(section => {
 });
 
 
-// ======================================
-// 7. DARK MODE
-// ======================================
+/* ======================================
+   07. DARK MODE
+====================================== */
 
-themeToggle.addEventListener("click", () => {
+function setTheme(theme) {
 
-    const isDark = document.body.classList.toggle("dark-mode");
+    const isDark = theme === "dark";
+
+    document.body.classList.toggle("dark-mode", isDark);
 
     themeToggle.textContent = isDark ? "☀" : "☾";
 
-    localStorage.setItem("theme", isDark ? "dark" : "light");
+    themeToggle.setAttribute(
+        "aria-label",
+        isDark ? "Switch to light mode" : "Switch to dark mode"
+    );
+
+    localStorage.setItem("theme", theme);
+
+}
+
+const savedTheme = localStorage.getItem("theme");
+
+setTheme(savedTheme === "dark" ? "dark" : "light");
+
+themeToggle.addEventListener("click", () => {
+
+    const isDark = document.body.classList.contains("dark-mode");
+
+    setTheme(isDark ? "light" : "dark");
 
 });
 
 
-// Load saved theme
+/* ======================================
+   08. KEYBOARD ESCAPE
+====================================== */
 
-const savedTheme = localStorage.getItem("theme");
-
-if (savedTheme === "dark") {
-
-    document.body.classList.add("dark-mode");
-
-    themeToggle.textContent = "☀";
-
-}
-
-
-// ======================================
-// 8. CLOSE MENU ON ESCAPE
-// ======================================
-
-document.addEventListener("keydown", (event) => {
+document.addEventListener("keydown", event => {
 
     if (event.key === "Escape") {
 
@@ -223,9 +203,9 @@ document.addEventListener("keydown", (event) => {
 });
 
 
-// ======================================
-// 9. RESET MOBILE MENU ON RESIZE
-// ======================================
+/* ======================================
+   09. WINDOW RESIZE
+====================================== */
 
 window.addEventListener("resize", () => {
 
@@ -236,4 +216,3 @@ window.addEventListener("resize", () => {
     }
 
 });
-
