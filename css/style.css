@@ -1,0 +1,839 @@
+
+/* =================================
+   1. GLOBAL SETTINGS
+================================= */
+
+:root {
+    --primary: #635bff;
+    --primary-hover: #5048e5;
+
+    --background: #ffffff;
+    --surface: #ffffff;
+
+    --text: #171717;
+    --muted: #777777;
+
+    --border: #eeeeee;
+
+    --nav-height: 76px;
+
+    --transition: all 0.3s ease;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 100px;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background: var(--background);
+    color: var(--text);
+    transition: background 0.3s, color 0.3s;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+button {
+    font-family: inherit;
+}
+
+
+/* =================================
+   2. NAVBAR
+================================= */
+
+.navbar {
+    width: 100%;
+    height: var(--nav-height);
+
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+
+    background: rgba(255, 255, 255, 0.85);
+
+    backdrop-filter: blur(18px);
+    -webkit-backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(0,0,0,0.05);
+
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    height: 68px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.06);
+}
+
+
+/* =================================
+   3. NAV CONTAINER
+================================= */
+
+.nav-container {
+    max-width: 1280px;
+    height: 100%;
+
+    margin: auto;
+    padding: 0 35px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+}
+
+
+/* =================================
+   4. LOGO
+================================= */
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    flex-shrink: 0;
+}
+
+.logo-icon {
+    width: 36px;
+    height: 36px;
+
+    background: var(--primary);
+    color: white;
+
+    display: grid;
+    place-items: center;
+
+    border-radius: 11px;
+
+    font-size: 19px;
+    font-weight: 800;
+
+    transition: transform 0.3s ease;
+}
+
+.logo:hover .logo-icon {
+    transform: rotate(-10deg) scale(1.08);
+}
+
+.logo-text {
+    font-size: 21px;
+    font-weight: 800;
+    letter-spacing: -1px;
+}
+
+.logo-text span {
+    color: var(--primary);
+}
+
+
+/* =================================
+   5. NAVIGATION LINKS
+================================= */
+
+.nav-menu {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.nav-link {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    gap: 5px;
+
+    padding: 12px 14px;
+
+    font-size: 13px;
+    font-weight: 500;
+
+    color: var(--muted);
+
+    background: transparent;
+    border: none;
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.nav-link:hover,
+.nav-link.active {
+    color: var(--text);
+}
+
+/* Animated underline */
+
+.nav-link::after {
+    content: "";
+
+    position: absolute;
+
+    left: 14px;
+    right: 14px;
+    bottom: 5px;
+
+    height: 2px;
+
+    background: var(--primary);
+
+    transform: scaleX(0);
+    transform-origin: left;
+
+    transition: transform 0.3s ease;
+}
+
+.nav-link:hover::after,
+.nav-link.active::after {
+    transform: scaleX(1);
+}
+
+.arrow {
+    font-size: 17px;
+    transition: transform 0.3s ease;
+}
+
+
+/* =================================
+   6. DROPDOWN MENU
+================================= */
+
+.nav-dropdown {
+    position: relative;
+}
+
+.dropdown-menu {
+    position: absolute;
+
+    top: calc(100% + 12px);
+    left: 0;
+
+    min-width: 175px;
+
+    padding: 8px;
+
+    background: var(--surface);
+
+    border: 1px solid var(--border);
+    border-radius: 13px;
+
+    box-shadow: 0 15px 35px rgba(0,0,0,0.09);
+
+    opacity: 0;
+    visibility: hidden;
+
+    transform: translateY(10px);
+
+    transition: all 0.25s ease;
+}
+
+.nav-dropdown:hover .dropdown-menu,
+.nav-dropdown:focus-within .dropdown-menu,
+.nav-dropdown.open .dropdown-menu {
+    opacity: 1;
+    visibility: visible;
+    transform: translateY(0);
+}
+
+.nav-dropdown:hover .arrow,
+.nav-dropdown.open .arrow {
+    transform: rotate(180deg);
+}
+
+.dropdown-menu a {
+    display: block;
+
+    padding: 11px 12px;
+
+    font-size: 13px;
+    color: var(--muted);
+
+    border-radius: 8px;
+
+    transition: var(--transition);
+}
+
+.dropdown-menu a:hover {
+    background: rgba(99,91,255,0.09);
+    color: var(--primary);
+}
+
+
+/* =================================
+   7. RIGHT ACTION BUTTONS
+================================= */
+
+.nav-actions {
+    display: flex;
+    align-items: center;
+    gap: 17px;
+}
+
+.theme-toggle {
+    width: 36px;
+    height: 36px;
+
+    border: none;
+    border-radius: 50%;
+
+    background: transparent;
+
+    font-size: 21px;
+
+    cursor: pointer;
+
+    transition: var(--transition);
+}
+
+.theme-toggle:hover {
+    background: rgba(99,91,255,0.10);
+    transform: rotate(25deg);
+}
+
+.login-btn {
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.login-btn:hover {
+    color: var(--primary);
+}
+
+.signup-btn {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    padding: 12px 18px;
+
+    background: var(--primary);
+    color: white;
+
+    border-radius: 9px;
+
+    font-size: 12px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.signup-btn:hover {
+    background: var(--primary-hover);
+    transform: translateY(-2px);
+
+    box-shadow: 0 8px 20px rgba(99,91,255,0.25);
+}
+
+.signup-btn span {
+    font-size: 16px;
+}
+
+
+/* =================================
+   8. MOBILE MENU BUTTON
+================================= */
+
+.menu-toggle {
+    display: none;
+
+    width: 40px;
+    height: 40px;
+
+    border: none;
+    background: transparent;
+
+    cursor: pointer;
+
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+}
+
+.menu-toggle span {
+    width: 23px;
+    height: 2px;
+
+    background: var(--text);
+
+    border-radius: 5px;
+
+    transition: all 0.3s ease;
+}
+
+.menu-toggle.active span:nth-child(1) {
+    transform: translateY(7px) rotate(45deg);
+}
+
+.menu-toggle.active span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle.active span:nth-child(3) {
+    transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* =================================
+   9. HERO SECTION
+================================= */
+
+.hero {
+    min-height: 100vh;
+
+    padding: 140px 25px 70px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    position: relative;
+
+    background:
+        radial-gradient(
+            circle at 50% 40%,
+            rgba(99,91,255,0.09),
+            transparent 50%
+        );
+}
+
+.hero-content {
+    max-width: 850px;
+
+    animation: fadeUp 0.9s ease both;
+}
+
+.hero-tag {
+    display: inline-block;
+
+    color: var(--primary);
+
+    font-size: 11px;
+    font-weight: 700;
+
+    letter-spacing: 2px;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(38px, 6vw, 76px);
+
+    font-weight: 800;
+    line-height: 1.12;
+
+    letter-spacing: -4px;
+
+    margin-bottom: 25px;
+}
+
+.hero h1 span {
+    display: block;
+    color: var(--primary);
+}
+
+.hero p {
+    max-width: 570px;
+
+    margin: auto;
+
+    color: var(--muted);
+
+    font-size: 15px;
+    line-height: 1.8;
+}
+
+.hero-buttons {
+    display: flex;
+    justify-content: center;
+    gap: 13px;
+
+    margin-top: 35px;
+}
+
+.primary-btn,
+.secondary-btn {
+    padding: 14px 22px;
+
+    border-radius: 9px;
+
+    font-size: 13px;
+    font-weight: 600;
+
+    transition: var(--transition);
+}
+
+.primary-btn {
+    background: var(--primary);
+    color: white;
+}
+
+.primary-btn:hover {
+    transform: translateY(-3px);
+    background: var(--primary-hover);
+}
+
+.secondary-btn {
+    border: 1px solid var(--border);
+}
+
+.secondary-btn:hover {
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+
+/* =================================
+   10. SCROLL INDICATOR
+================================= */
+
+.hero-bottom {
+    position: absolute;
+
+    bottom: 35px;
+
+    display: flex;
+    align-items: center;
+    gap: 13px;
+
+    font-size: 9px;
+    letter-spacing: 2px;
+
+    color: var(--muted);
+}
+
+.scroll-line {
+    width: 45px;
+    height: 1px;
+
+    background: var(--primary);
+
+    animation: scrollMove 1.5s infinite alternate;
+}
+
+
+/* =================================
+   11. CONTENT SECTIONS
+================================= */
+
+.content-section {
+    min-height: 60vh;
+
+    padding: 120px 25px;
+
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+
+    text-align: center;
+
+    border-top: 1px solid var(--border);
+}
+
+.content-section span {
+    font-size: 11px;
+    letter-spacing: 2px;
+
+    color: var(--primary);
+
+    margin-bottom: 20px;
+}
+
+.content-section h2 {
+    font-size: clamp(30px, 4vw, 48px);
+    letter-spacing: -2px;
+}
+
+.content-section p {
+    margin-top: 15px;
+    color: var(--muted);
+}
+
+
+/* =================================
+   12. ANIMATIONS
+================================= */
+
+@keyframes fadeUp {
+
+    from {
+        opacity: 0;
+        transform: translateY(25px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+
+}
+
+@keyframes scrollMove {
+
+    from {
+        transform: translateX(0);
+    }
+
+    to {
+        transform: translateX(15px);
+    }
+
+}
+
+
+/* =================================
+   13. DARK MODE
+================================= */
+
+body.dark-mode {
+
+    --background: #111114;
+    --surface: #1b1b20;
+
+    --text: #f5f5f5;
+    --muted: #a0a0a8;
+
+    --border: #303037;
+
+}
+
+body.dark-mode .navbar {
+    background: rgba(17,17,20,0.88);
+    border-bottom-color: rgba(255,255,255,0.07);
+}
+
+body.dark-mode .secondary-btn {
+    border-color: var(--border);
+}
+
+
+/* =================================
+   14. RESPONSIVE DESIGN
+================================= */
+
+@media (max-width: 950px) {
+
+    .nav-container {
+        padding: 0 22px;
+    }
+
+    .nav-menu {
+        gap: 0;
+    }
+
+    .nav-link {
+        padding: 12px 9px;
+        font-size: 12px;
+    }
+
+    .nav-actions {
+        gap: 10px;
+    }
+
+    .signup-btn {
+        padding: 11px 13px;
+    }
+
+}
+
+
+@media (max-width: 760px) {
+
+    .navbar {
+        height: 68px;
+    }
+
+    .navbar.scrolled {
+        height: 64px;
+    }
+
+    .nav-container {
+        padding: 0 18px;
+    }
+
+    .nav-actions {
+        margin-left: auto;
+        margin-right: 12px;
+    }
+
+    .login-btn {
+        display: none;
+    }
+
+    .signup-btn {
+        padding: 10px 12px;
+        font-size: 11px;
+    }
+
+    .menu-toggle {
+        display: flex;
+    }
+
+    /* Mobile navigation panel */
+
+    .nav-menu {
+        position: absolute;
+
+        top: calc(100% + 1px);
+        left: 12px;
+        right: 12px;
+
+        display: flex;
+        flex-direction: column;
+        align-items: stretch;
+
+        gap: 4px;
+
+        padding: 15px;
+
+        background: var(--surface);
+
+        border: 1px solid var(--border);
+        border-radius: 15px;
+
+        box-shadow: 0 15px 35px rgba(0,0,0,0.10);
+
+        opacity: 0;
+        visibility: hidden;
+
+        transform: translateY(-10px);
+
+        transition: all 0.3s ease;
+
+        pointer-events: none;
+
+    }
+
+    .nav-menu.open {
+        opacity: 1;
+        visibility: visible;
+
+        transform: translateY(0);
+
+        pointer-events: auto;
+    }
+
+    .nav-link {
+        width: 100%;
+
+        justify-content: flex-start;
+
+        padding: 13px 12px;
+
+        font-size: 14px;
+    }
+
+    .nav-link::after {
+        display: none;
+    }
+
+    .nav-link:hover,
+    .nav-link.active {
+        background: rgba(99,91,255,0.08);
+        color: var(--primary);
+
+        border-radius: 8px;
+    }
+
+    .nav-dropdown {
+        width: 100%;
+    }
+
+    .dropdown-menu {
+        position: static;
+
+        display: none;
+
+        width: 100%;
+
+        box-shadow: none;
+
+        border: none;
+
+        padding: 5px 10px;
+
+        transform: none;
+
+        opacity: 1;
+        visibility: visible;
+    }
+
+    .nav-dropdown.open .dropdown-menu {
+        display: block;
+    }
+
+    .hero h1 {
+        letter-spacing: -2px;
+    }
+
+}
+
+
+@media (max-width: 420px) {
+
+    .logo-text {
+        font-size: 18px;
+    }
+
+    .logo-icon {
+        width: 32px;
+        height: 32px;
+    }
+
+    .theme-toggle {
+        width: 30px;
+        height: 30px;
+    }
+
+    .signup-btn {
+        padding: 9px 10px;
+        gap: 5px;
+    }
+
+    .hero-buttons {
+        flex-direction: column;
+        align-items: center;
+    }
+
+    .primary-btn,
+    .secondary-btn {
+        width: 190px;
+    }
+
+}
+
+
+/* =================================
+   15. REDUCED MOTION ACCESSIBILITY
+================================= */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+
+}
