@@ -1,8 +1,8 @@
 
 {
   "name": "modern-navbar",
-  "version": "1.0.0",
-  "description": "Modern responsive animated navbar",
+  "version": "2.0.0",
+  "description": "Modern minimalist animated website with responsive navigation and hero section",
   "main": "server.js",
   "scripts": {
     "start": "node server.js"
