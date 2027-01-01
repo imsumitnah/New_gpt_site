@@ -1,13 +1,13 @@
 
 # Nexus — Modern Digital Experience
 
-A modern, minimalist and responsive website featuring an animated navigation bar and premium hero section.
+A premium minimalist website built with HTML, CSS, JavaScript and Node.js.
 
 ## Features
 
 ### Navigation
 - Responsive navigation bar
-- Animated mobile menu
+- Animated hamburger menu
 - Dropdown navigation
 - Sticky navigation
 - Active navigation indicators
@@ -23,7 +23,18 @@ A modern, minimalist and responsive website featuring an animated navigation bar
 - Animated performance chart
 - Floating notification cards
 - Animated gradient background
+
+### Partners Section
+- Minimalist partner showcase
+- Infinite horizontal logo marquee
+- Two animated logo rows
+- Opposite scrolling directions
+- Grayscale-style brand presentation
+- Interactive hover animations
+- Gradient fade edges
+- Dark mode compatibility
 - Responsive design
+- Reduced-motion accessibility
 
 ## Technologies
 
@@ -42,7 +53,8 @@ modern-navbar/
 ├── .gitignore
 ├── README.md
 ├── css/
-│   └── style.css
+│   ├── style.css
+│   └── partners.css
 ├── js/
 │   └── script.js
 └── assets/
@@ -64,7 +76,7 @@ http://localhost:10000
 
 ## Deployment
 
-This application is configured for Render Web Service.
+Configured for Render Web Service.
 
 Build Command:
 
@@ -74,6 +86,14 @@ Start Command:
 
 npm start
 
+## Customization
+
+- Update brand names in index.html.
+- Change brand colors in partners.css.
+- Adjust marquee speed using animation duration.
+- Customize typography and spacing.
+- Add actual partner logos when available.
+
 ## License
 
-MIT
+MIT License
