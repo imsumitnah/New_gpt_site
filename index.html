@@ -1,0 +1,190 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <meta name="description" content="Modern minimalist responsive navigation bar">
+
+    <title>Modern Navbar</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+
+    <!-- Navigation -->
+    <header class="navbar" id="navbar">
+
+        <div class="nav-container">
+
+            <!-- Logo -->
+            <a href="#home" class="logo">
+                <span class="logo-icon">N</span>
+                <span class="logo-text">Nexus<span>.</span></span>
+            </a>
+
+            <!-- Desktop Navigation -->
+            <nav class="nav-menu" id="navMenu" aria-label="Main navigation">
+
+                <a href="#home" class="nav-link active">Home</a>
+
+                <a href="#about" class="nav-link">About</a>
+
+                <!-- Dropdown -->
+                <div class="nav-dropdown">
+
+                    <button class="nav-link dropdown-trigger"
+                        aria-expanded="false"
+                        aria-haspopup="true">
+                        Explore
+                        <span class="arrow">⌄</span>
+                    </button>
+
+                    <div class="dropdown-menu">
+
+                        <a href="#features">Features</a>
+                        <a href="#services">Services</a>
+                        <a href="#projects">Projects</a>
+
+                    </div>
+
+                </div>
+
+                <a href="#pricing" class="nav-link">Pricing</a>
+
+                <a href="#contact" class="nav-link">Contact</a>
+
+            </nav>
+
+            <!-- Right Actions -->
+            <div class="nav-actions">
+
+                <button class="theme-toggle"
+                    id="themeToggle"
+                    aria-label="Toggle dark mode">
+                    ☾
+                </button>
+
+                <a href="#login" class="login-btn">Log in</a>
+
+                <a href="#signup" class="signup-btn">
+                    Get Started
+                    <span>↗</span>
+                </a>
+
+            </div>
+
+            <!-- Mobile Menu Button -->
+            <button class="menu-toggle"
+                id="menuToggle"
+                aria-label="Open navigation menu"
+                aria-expanded="false">
+
+                <span></span>
+                <span></span>
+                <span></span>
+
+            </button>
+
+        </div>
+
+    </header>
+
+
+    <!-- Demo Content -->
+    <main>
+
+        <section class="hero" id="home">
+
+            <div class="hero-content">
+
+                <span class="hero-tag">
+                    ✦ DESIGN YOUR DIGITAL EXPERIENCE
+                </span>
+
+                <h1>
+                    Simplicity is the
+                    <span>ultimate sophistication.</span>
+                </h1>
+
+                <p>
+                    A modern digital experience built around simplicity,
+                    creativity and meaningful interactions.
+                </p>
+
+                <div class="hero-buttons">
+
+                    <a href="#features" class="primary-btn">
+                        Explore More ↗
+                    </a>
+
+                    <a href="#about" class="secondary-btn">
+                        Learn More
+                    </a>
+
+                </div>
+
+            </div>
+
+            <div class="hero-bottom">
+                <span>SCROLL TO EXPLORE</span>
+                <span class="scroll-line"></span>
+            </div>
+
+        </section>
+
+        <section class="content-section" id="about">
+            <span>01 — ABOUT</span>
+            <h2>Designed for simplicity.</h2>
+            <p>A clean and intuitive experience.</p>
+        </section>
+
+        <section class="content-section" id="features">
+            <span>02 — FEATURES</span>
+            <h2>Everything in one place.</h2>
+            <p>Explore a better digital experience.</p>
+        </section>
+
+        <section class="content-section" id="services">
+            <span>03 — SERVICES</span>
+            <h2>Built around your needs.</h2>
+        </section>
+
+        <section class="content-section" id="projects">
+            <span>04 — PROJECTS</span>
+            <h2>Ideas into experiences.</h2>
+        </section>
+
+        <section class="content-section" id="pricing">
+            <span>05 — PRICING</span>
+            <h2>Simple and transparent.</h2>
+        </section>
+
+        <section class="content-section" id="contact">
+            <span>06 — CONTACT</span>
+            <h2>Let's create something.</h2>
+        </section>
+
+        <section class="content-section" id="login">
+            <h2>Login section</h2>
+        </section>
+
+        <section class="content-section" id="signup">
+            <h2>Get started section</h2>
+        </section>
+
+    </main>
+
+
+    <script src="js/script.js"></script>
+
+</body>
+</html>
